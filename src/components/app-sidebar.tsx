@@ -73,6 +73,11 @@ const data = {
       ].sort(sortByTitle),
     },
     {
+      title: 'Image Studio',
+      url: '/image',
+      description: 'Resize and reframe images for any aspect ratio',
+    },
+    {
       title: 'JSON',
       url: '/json',
       items: [
