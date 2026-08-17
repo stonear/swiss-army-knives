@@ -1,5 +1,3 @@
-import { Geist, Geist_Mono } from 'next/font/google'
-
 import type { Metadata } from 'next'
 
 import AppBreadcrumb from '@/components/app-breadcrumb'
@@ -10,16 +8,6 @@ import { Separator } from '@/components/ui/separator'
 import { SidebarInset, SidebarProvider, SidebarTrigger } from '@/components/ui/sidebar'
 
 import './globals.css'
-
-const geistSans = Geist({
-  variable: '--font-geist-sans',
-  subsets: ['latin'],
-})
-
-const geistMono = Geist_Mono({
-  variable: '--font-geist-mono',
-  subsets: ['latin'],
-})
 
 export const metadata: Metadata = {
   title: 'Swiss Army Knives',
@@ -33,12 +21,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+      <body className="antialiased">
         <ThemeProvider defaultTheme="system">
           <SidebarProvider>
             <AppSidebar />
-            <SidebarInset>
-              <header className="flex h-16 shrink-0 items-center gap-2 transition-[width,height] ease-linear group-has-[[data-collapsible=icon]]/sidebar-wrapper:h-12">
+            <SidebarInset className="min-w-0 bg-transparent">
+              <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center gap-2 border-b bg-background/80 backdrop-blur-xl transition-[width,height] ease-linear group-has-[[data-collapsible=icon]]/sidebar-wrapper:h-12">
                 <div className="flex items-center gap-2 px-4">
                   <SidebarTrigger className="-ml-1" />
                   <Separator orientation="vertical" className="mr-2 h-4" />
@@ -48,7 +36,7 @@ export default function RootLayout({
                   <ThemeToggle />
                 </div>
               </header>
-              <div className="flex flex-1 flex-col gap-4 p-4 pt-0">{children}</div>
+              <div className="flex flex-1 flex-col gap-4 px-4 sm:px-6 lg:px-8">{children}</div>
             </SidebarInset>
           </SidebarProvider>
         </ThemeProvider>
