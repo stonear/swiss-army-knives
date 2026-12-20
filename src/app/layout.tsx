@@ -24,7 +24,7 @@ export default function RootLayout({
       <body className="antialiased">
         <ThemeProvider defaultTheme="system">
           <SidebarProvider>
-            <AppSidebar />
+            <AppSidebar collapsible="offcanvas" />
             <SidebarInset className="min-w-0 bg-transparent">
               <header className="bg-background/80 sticky top-0 z-30 flex h-16 shrink-0 items-center gap-2 border-b backdrop-blur-xl transition-[width,height] ease-linear group-has-[[data-collapsible=icon]]/sidebar-wrapper:h-12">
                 <div className="flex items-center gap-2 px-4">

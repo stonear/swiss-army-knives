@@ -103,7 +103,7 @@ const tools = [
 export default function Home() {
   return (
     <main className="mx-auto w-full max-w-7xl pt-4 pb-12 sm:pt-8">
-      <section className="hero-grid bg-card relative overflow-hidden rounded-[2rem] border px-6 py-12 shadow-[0_32px_80px_-48px_hsl(var(--foreground)/0.4)] sm:px-10 sm:py-16 lg:px-16 lg:py-20">
+      <section className="hero-grid bg-card relative overflow-hidden rounded-4xl border px-6 py-12 shadow-[0_32px_80px_-48px_hsl(var(--foreground)/0.4)] sm:px-10 sm:py-16 lg:px-16 lg:py-20">
         <div className="bg-primary/10 absolute -top-20 -right-20 size-80 rounded-full blur-3xl" />
         <div className="absolute -bottom-32 left-1/3 size-72 rounded-full bg-cyan-500/10 blur-3xl" />
         <div className="relative max-w-3xl">
@@ -168,7 +168,7 @@ export default function Home() {
               <Link
                 key={tool.title}
                 href={tool.href}
-                className={`tool-card group bg-card flex min-h-52 flex-col rounded-2xl border bg-gradient-to-br ${tool.wash} via-card to-card hover:border-primary/25 hover:shadow-foreground/5 p-5 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl`}
+                className={`tool-card group bg-card flex min-h-52 flex-col rounded-2xl border bg-linear-to-br ${tool.wash} via-card to-card hover:border-primary/25 hover:shadow-foreground/5 p-5 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl`}
               >
                 <div
                   className={`flex size-11 items-center justify-center rounded-xl ${tool.surface} ${tool.accent}`}

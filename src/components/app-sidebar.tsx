@@ -183,6 +183,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                   <SidebarMenuButton
                     asChild
                     isActive={pathname === item.url || pathname.startsWith(`${item.url}/`)}
+                    tooltip={item.title}
                     className="h-9 rounded-lg data-[active=true]:font-semibold"
                   >
                     <Link href={item.url} className="font-medium">
