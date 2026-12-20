@@ -12,6 +12,7 @@ import {
   FileText,
   Hash,
   ImageIcon,
+  KeyRound,
   Link2,
   TextCursorInput,
   Wrench,
@@ -21,6 +22,8 @@ import {
   Sidebar,
   SidebarContent,
   SidebarGroup,
+  SidebarGroupContent,
+  SidebarGroupLabel,
   SidebarHeader,
   SidebarMenu,
   SidebarMenuButton,
@@ -112,6 +115,17 @@ const data = {
       ].sort(sortByTitle),
     },
     {
+      title: 'Kubernetes',
+      url: '/kubernetes',
+      icon: KeyRound,
+      items: [
+        {
+          title: 'Secret Converter',
+          url: '/kubernetes-secret',
+        },
+      ],
+    },
+    {
       title: 'Markdown Editor',
       url: '/markdown',
       icon: FileText,
@@ -139,7 +153,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   const pathname = usePathname()
 
   return (
-    <Sidebar {...props} className="border-r-0">
+    <Sidebar {...props}>
       <SidebarHeader className="px-3 pt-3">
         <SidebarMenu>
           <SidebarMenuItem>
@@ -159,36 +173,38 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       </SidebarHeader>
       <SidebarContent className="px-2 pt-5">
         <SidebarGroup>
-          <p className="text-sidebar-foreground/45 mb-3 px-2 text-[10px] font-semibold tracking-[0.18em] uppercase">
+          <SidebarGroupLabel className="text-[10px] tracking-[0.18em] uppercase">
             Utilities
-          </p>
-          <SidebarMenu>
-            {data.navMain.map((item) => (
-              <SidebarMenuItem key={item.title}>
-                <SidebarMenuButton
-                  asChild
-                  isActive={pathname === item.url || pathname.startsWith(`${item.url}/`)}
-                  className="h-9 rounded-lg data-[active=true]:font-semibold"
-                >
-                  <Link href={item.url} className="font-medium">
-                    <item.icon className="size-4" />
-                    {item.title}
-                  </Link>
-                </SidebarMenuButton>
-                {item.items?.length ? (
-                  <SidebarMenuSub>
-                    {item.items.map((item) => (
-                      <SidebarMenuSubItem key={item.title}>
-                        <SidebarMenuSubButton asChild isActive={pathname === item.url}>
-                          <Link href={item.url}>{item.title}</Link>
-                        </SidebarMenuSubButton>
-                      </SidebarMenuSubItem>
-                    ))}
-                  </SidebarMenuSub>
-                ) : null}
-              </SidebarMenuItem>
-            ))}
-          </SidebarMenu>
+          </SidebarGroupLabel>
+          <SidebarGroupContent>
+            <SidebarMenu>
+              {data.navMain.map((item) => (
+                <SidebarMenuItem key={item.title}>
+                  <SidebarMenuButton
+                    asChild
+                    isActive={pathname === item.url || pathname.startsWith(`${item.url}/`)}
+                    className="h-9 rounded-lg data-[active=true]:font-semibold"
+                  >
+                    <Link href={item.url} className="font-medium">
+                      <item.icon className="size-4" />
+                      {item.title}
+                    </Link>
+                  </SidebarMenuButton>
+                  {item.items?.length ? (
+                    <SidebarMenuSub>
+                      {item.items.map((item) => (
+                        <SidebarMenuSubItem key={item.title}>
+                          <SidebarMenuSubButton asChild isActive={pathname === item.url}>
+                            <Link href={item.url}>{item.title}</Link>
+                          </SidebarMenuSubButton>
+                        </SidebarMenuSubItem>
+                      ))}
+                    </SidebarMenuSub>
+                  ) : null}
+                </SidebarMenuItem>
+              ))}
+            </SidebarMenu>
+          </SidebarGroupContent>
         </SidebarGroup>
       </SidebarContent>
       <SidebarRail />

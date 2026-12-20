@@ -8,6 +8,7 @@ import {
   FileText,
   Hash,
   ImageIcon,
+  KeyRound,
   Link2,
   ShieldCheck,
   Sparkles,
@@ -69,6 +70,15 @@ const tools = [
     accent: 'text-blue-700 dark:text-blue-300',
     surface: 'bg-blue-500/10',
     wash: 'from-blue-500/10',
+  },
+  {
+    title: 'Kubernetes Tools',
+    description: 'Utilities for working with Kubernetes configuration and secrets.',
+    href: '/kubernetes',
+    icon: KeyRound,
+    accent: 'text-teal-700 dark:text-teal-300',
+    surface: 'bg-teal-500/10',
+    wash: 'from-teal-500/10',
   },
   {
     title: 'Markdown Editor',
