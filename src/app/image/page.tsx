@@ -275,17 +275,17 @@ export default function ImageStudioPage() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-[1500px] space-y-5 pb-8 pt-2">
+    <div className="mx-auto w-full max-w-[1500px] space-y-5 pt-2 pb-8">
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
         <div>
-          <div className="mb-2 flex items-center gap-2 text-sm font-medium text-muted-foreground">
-            <div className="flex size-7 items-center justify-center rounded-md bg-primary text-primary-foreground">
+          <div className="text-muted-foreground mb-2 flex items-center gap-2 text-sm font-medium">
+            <div className="bg-primary text-primary-foreground flex size-7 items-center justify-center rounded-md">
               <ImageIcon className="size-3.5" />
             </div>
             Image tools
           </div>
           <h1 className="text-3xl font-semibold tracking-tight">Image Studio</h1>
-          <p className="mt-1 text-sm text-muted-foreground">
+          <p className="text-muted-foreground mt-1 text-sm">
             Reframe any image for stories, posts, thumbnails, or a custom canvas.
           </p>
         </div>
@@ -325,17 +325,17 @@ export default function ImageStudioPage() {
               loadFile(event.dataTransfer.files?.[0])
             }}
           >
-            <div className="mb-5 flex size-16 items-center justify-center rounded-2xl border bg-background shadow-sm transition-transform group-hover:-translate-y-1">
+            <div className="bg-background mb-5 flex size-16 items-center justify-center rounded-2xl border shadow-sm transition-transform group-hover:-translate-y-1">
               <Upload className="size-6" />
             </div>
             <h2 className="text-xl font-semibold">Drop an image here</h2>
-            <p className="mt-2 max-w-sm text-sm text-muted-foreground">
+            <p className="text-muted-foreground mt-2 max-w-sm text-sm">
               Or click to browse. Your image stays on this device and is never uploaded.
             </p>
-            <span className="mt-5 rounded-full border bg-background px-3 py-1 text-xs text-muted-foreground">
+            <span className="bg-background text-muted-foreground mt-5 rounded-full border px-3 py-1 text-xs">
               PNG, JPEG, WebP, GIF
             </span>
-            {error && <p className="mt-4 text-sm text-destructive">{error}</p>}
+            {error && <p className="text-destructive mt-4 text-sm">{error}</p>}
           </button>
         </Card>
       ) : (
@@ -348,11 +348,11 @@ export default function ImageStudioPage() {
                   {image.naturalWidth} × {image.naturalHeight} source
                 </CardDescription>
               </div>
-              <div className="rounded-md border bg-muted/50 px-2.5 py-1 font-mono text-xs text-muted-foreground">
+              <div className="bg-muted/50 text-muted-foreground rounded-md border px-2.5 py-1 font-mono text-xs">
                 {width} × {height}
               </div>
             </CardHeader>
-            <CardContent className="flex min-h-[620px] items-center justify-center bg-muted/40 p-6 sm:p-10">
+            <CardContent className="bg-muted/40 flex min-h-[620px] items-center justify-center p-6 sm:p-10">
               <div
                 className="flex max-h-[680px] max-w-full items-center justify-center overflow-hidden rounded-md shadow-2xl ring-1 ring-black/10"
                 style={{ aspectRatio: `${width} / ${height}` }}
@@ -385,12 +385,12 @@ export default function ImageStudioPage() {
                           setHeight(preset.height)
                         }}
                         className={cn(
-                          'relative rounded-lg border px-1 py-2.5 text-center transition-colors hover:bg-muted',
+                          'hover:bg-muted relative rounded-lg border px-1 py-2.5 text-center transition-colors',
                           isActive &&
                             'border-primary bg-primary text-primary-foreground hover:bg-primary/90'
                         )}
                       >
-                        {isActive && <Check className="absolute right-1 top-1 size-3" />}
+                        {isActive && <Check className="absolute top-1 right-1 size-3" />}
                         <span className="block text-xs font-semibold">{preset.ratio}</span>
                         <span
                           className={cn(
@@ -406,7 +406,7 @@ export default function ImageStudioPage() {
                 </div>
                 <div className="grid grid-cols-[1fr_auto_1fr] items-end gap-2">
                   <div className="space-y-1.5">
-                    <Label htmlFor="canvas-width" className="text-xs text-muted-foreground">
+                    <Label htmlFor="canvas-width" className="text-muted-foreground text-xs">
                       Width
                     </Label>
                     <Input
@@ -418,9 +418,9 @@ export default function ImageStudioPage() {
                       onChange={(event) => setWidth(clampDimension(Number(event.target.value)))}
                     />
                   </div>
-                  <span className="pb-2 text-xs text-muted-foreground">×</span>
+                  <span className="text-muted-foreground pb-2 text-xs">×</span>
                   <div className="space-y-1.5">
-                    <Label htmlFor="canvas-height" className="text-xs text-muted-foreground">
+                    <Label htmlFor="canvas-height" className="text-muted-foreground text-xs">
                       Height
                     </Label>
                     <Input
@@ -451,16 +451,16 @@ export default function ImageStudioPage() {
                       type="button"
                       onClick={() => setFillMode(mode.id)}
                       className={cn(
-                        'flex w-full items-center gap-3 rounded-lg border p-3 text-left transition-colors hover:bg-muted/60',
-                        isActive && 'border-primary bg-muted/60 ring-1 ring-primary'
+                        'hover:bg-muted/60 flex w-full items-center gap-3 rounded-lg border p-3 text-left transition-colors',
+                        isActive && 'border-primary bg-muted/60 ring-primary ring-1'
                       )}
                     >
-                      <span className="flex size-9 shrink-0 items-center justify-center rounded-md bg-background shadow-sm ring-1 ring-border">
+                      <span className="bg-background ring-border flex size-9 shrink-0 items-center justify-center rounded-md shadow-sm ring-1">
                         <Icon className="size-4" />
                       </span>
                       <span className="min-w-0 flex-1">
                         <span className="block text-sm font-medium">{mode.title}</span>
-                        <span className="block truncate text-xs text-muted-foreground">
+                        <span className="text-muted-foreground block truncate text-xs">
                           {mode.description}
                         </span>
                       </span>
@@ -482,7 +482,7 @@ export default function ImageStudioPage() {
                       Background color
                     </Label>
                     <div className="flex items-center gap-2">
-                      <span className="font-mono text-xs uppercase text-muted-foreground">
+                      <span className="text-muted-foreground font-mono text-xs uppercase">
                         {background}
                       </span>
                       <input
@@ -499,7 +499,7 @@ export default function ImageStudioPage() {
                 {(fillMode === 'cover' || fillMode === 'blur') && (
                   <div className="space-y-3 pt-3">
                     <div className="flex items-center justify-between">
-                      <Label htmlFor="horizontal-focus" className="text-xs text-muted-foreground">
+                      <Label htmlFor="horizontal-focus" className="text-muted-foreground text-xs">
                         Horizontal focus
                       </Label>
                       <span className="font-mono text-xs">{focusX}%</span>
@@ -511,10 +511,10 @@ export default function ImageStudioPage() {
                       max={100}
                       value={focusX}
                       onChange={(event) => setFocusX(Number(event.target.value))}
-                      className="w-full accent-foreground"
+                      className="accent-foreground w-full"
                     />
                     <div className="flex items-center justify-between">
-                      <Label htmlFor="vertical-focus" className="text-xs text-muted-foreground">
+                      <Label htmlFor="vertical-focus" className="text-muted-foreground text-xs">
                         Vertical focus
                       </Label>
                       <span className="font-mono text-xs">{focusY}%</span>
@@ -526,7 +526,7 @@ export default function ImageStudioPage() {
                       max={100}
                       value={focusY}
                       onChange={(event) => setFocusY(Number(event.target.value))}
-                      className="w-full accent-foreground"
+                      className="accent-foreground w-full"
                     />
                   </div>
                 )}
@@ -537,14 +537,14 @@ export default function ImageStudioPage() {
               <CardContent className="space-y-4 pt-6">
                 <div className="grid grid-cols-2 gap-3">
                   <div className="space-y-1.5">
-                    <Label htmlFor="format" className="text-xs text-muted-foreground">
+                    <Label htmlFor="format" className="text-muted-foreground text-xs">
                       Format
                     </Label>
                     <select
                       id="format"
                       value={format}
                       onChange={(event) => setFormat(event.target.value as OutputFormat)}
-                      className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-sm outline-none focus:ring-1 focus:ring-ring"
+                      className="border-input focus:ring-ring flex h-9 w-full rounded-md border bg-transparent px-3 py-1 text-sm shadow-sm outline-none focus:ring-1"
                     >
                       <option value="image/jpeg">JPEG</option>
                       <option value="image/png">PNG</option>
@@ -553,10 +553,10 @@ export default function ImageStudioPage() {
                   </div>
                   <div className="space-y-1.5">
                     <div className="flex justify-between">
-                      <Label htmlFor="quality" className="text-xs text-muted-foreground">
+                      <Label htmlFor="quality" className="text-muted-foreground text-xs">
                         Quality
                       </Label>
-                      <span className="text-xs text-muted-foreground">{quality}%</span>
+                      <span className="text-muted-foreground text-xs">{quality}%</span>
                     </div>
                     <input
                       id="quality"
@@ -566,7 +566,7 @@ export default function ImageStudioPage() {
                       value={quality}
                       disabled={format === 'image/png'}
                       onChange={(event) => setQuality(Number(event.target.value))}
-                      className="h-9 w-full accent-foreground disabled:opacity-40"
+                      className="accent-foreground h-9 w-full disabled:opacity-40"
                     />
                   </div>
                 </div>

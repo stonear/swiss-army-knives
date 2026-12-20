@@ -96,13 +96,13 @@ export default function ConvertCase() {
               <div key={result.name} className="space-y-2">
                 <Label htmlFor={result.name}>
                   {result.name}
-                  <span className="ml-2 text-sm text-muted-foreground">{result.description}</span>
+                  <span className="text-muted-foreground ml-2 text-sm">{result.description}</span>
                 </Label>
                 <Textarea
                   id={result.name}
                   value={result.value}
                   readOnly
-                  className="min-h-[60px] bg-muted"
+                  className="bg-muted min-h-[60px]"
                 />
               </div>
             ))}

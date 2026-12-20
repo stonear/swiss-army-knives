@@ -26,20 +26,20 @@ export default function UrlPage() {
           <div className="grid gap-4 pt-4 md:grid-cols-2">
             <Link
               href="/url/encode"
-              className="flex items-center justify-between rounded-lg border p-4 hover:bg-accent"
+              className="hover:bg-accent flex items-center justify-between rounded-lg border p-4"
             >
               <div className="space-y-1">
                 <h3 className="font-medium">URL Encode</h3>
-                <p className="text-sm text-muted-foreground">Convert text to URL-safe format</p>
+                <p className="text-muted-foreground text-sm">Convert text to URL-safe format</p>
               </div>
             </Link>
             <Link
               href="/url/decode"
-              className="flex items-center justify-between rounded-lg border p-4 hover:bg-accent"
+              className="hover:bg-accent flex items-center justify-between rounded-lg border p-4"
             >
               <div className="space-y-1">
                 <h3 className="font-medium">URL Decode</h3>
-                <p className="text-sm text-muted-foreground">
+                <p className="text-muted-foreground text-sm">
                   Convert URL-encoded text back to normal
                 </p>
               </div>

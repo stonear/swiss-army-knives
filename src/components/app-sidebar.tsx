@@ -145,12 +145,12 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
           <SidebarMenuItem>
             <SidebarMenuButton size="lg" asChild className="h-14 rounded-xl">
               <Link href="/">
-                <div className="flex aspect-square size-9 items-center justify-center rounded-xl bg-sidebar-primary text-sidebar-primary-foreground shadow-md">
+                <div className="bg-sidebar-primary text-sidebar-primary-foreground flex aspect-square size-9 items-center justify-center rounded-xl shadow-md">
                   <Wrench className="size-4" />
                 </div>
                 <div className="flex flex-col gap-0.5 leading-none">
                   <span className="font-semibold tracking-tight">Swiss Army</span>
-                  <span className="text-xs text-sidebar-foreground/55">Developer toolkit</span>
+                  <span className="text-sidebar-foreground/55 text-xs">Developer toolkit</span>
                 </div>
               </Link>
             </SidebarMenuButton>
@@ -159,7 +159,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       </SidebarHeader>
       <SidebarContent className="px-2 pt-5">
         <SidebarGroup>
-          <p className="mb-3 px-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-sidebar-foreground/45">
+          <p className="text-sidebar-foreground/45 mb-3 px-2 text-[10px] font-semibold tracking-[0.18em] uppercase">
             Utilities
           </p>
           <SidebarMenu>

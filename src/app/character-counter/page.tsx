@@ -71,27 +71,27 @@ export default function CharacterCounter() {
           <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-3">
             <div className="rounded-lg border p-4">
               <div className="text-2xl font-bold">{stats.characters}</div>
-              <div className="text-sm text-muted-foreground">Characters</div>
+              <div className="text-muted-foreground text-sm">Characters</div>
             </div>
             <div className="rounded-lg border p-4">
               <div className="text-2xl font-bold">{stats.charactersNoSpaces}</div>
-              <div className="text-sm text-muted-foreground">Characters (no spaces)</div>
+              <div className="text-muted-foreground text-sm">Characters (no spaces)</div>
             </div>
             <div className="rounded-lg border p-4">
               <div className="text-2xl font-bold">{stats.words}</div>
-              <div className="text-sm text-muted-foreground">Words</div>
+              <div className="text-muted-foreground text-sm">Words</div>
             </div>
             <div className="rounded-lg border p-4">
               <div className="text-2xl font-bold">{stats.lines}</div>
-              <div className="text-sm text-muted-foreground">Lines</div>
+              <div className="text-muted-foreground text-sm">Lines</div>
             </div>
             <div className="rounded-lg border p-4">
               <div className="text-2xl font-bold">{stats.spaces}</div>
-              <div className="text-sm text-muted-foreground">Spaces</div>
+              <div className="text-muted-foreground text-sm">Spaces</div>
             </div>
             <div className="rounded-lg border p-4">
               <div className="text-2xl font-bold">{stats.paragraphs}</div>
-              <div className="text-sm text-muted-foreground">Paragraphs</div>
+              <div className="text-muted-foreground text-sm">Paragraphs</div>
             </div>
           </div>
         </CardContent>

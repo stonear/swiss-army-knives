@@ -124,12 +124,12 @@ export default function JsonCompare() {
           </div>
           <button
             onClick={handleCompare}
-            className="rounded-md bg-primary px-4 py-2 text-primary-foreground hover:bg-primary/90"
+            className="bg-primary text-primary-foreground hover:bg-primary/90 rounded-md px-4 py-2"
           >
             Compare
           </button>
           {error && (
-            <div className="rounded-md bg-destructive/15 px-4 py-3 text-sm text-destructive">
+            <div className="bg-destructive/15 text-destructive rounded-md px-4 py-3 text-sm">
               {error}
             </div>
           )}
@@ -137,7 +137,7 @@ export default function JsonCompare() {
             <div className="space-y-2">
               <Label>Differences Found ({differences.length})</Label>
               <div className="rounded-md border p-4">
-                <pre className="whitespace-pre-wrap text-sm">
+                <pre className="text-sm whitespace-pre-wrap">
                   {differences.map((diff, index) => (
                     <div key={index} className="mb-2">
                       <strong>Path: {diff.path}</strong>

@@ -52,7 +52,7 @@ export default function JsonMinify() {
             />
           </div>
           {error && (
-            <div className="rounded-md bg-destructive/15 px-4 py-3 text-sm text-destructive">
+            <div className="bg-destructive/15 text-destructive rounded-md px-4 py-3 text-sm">
               {error}
             </div>
           )}
@@ -62,7 +62,7 @@ export default function JsonMinify() {
               id="output"
               value={output}
               readOnly
-              className="min-h-[200px] bg-muted font-mono"
+              className="bg-muted min-h-[200px] font-mono"
             />
           </div>
         </CardContent>

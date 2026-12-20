@@ -53,7 +53,7 @@ export default function SHA256Hash() {
               id="output"
               value={output}
               readOnly
-              className="min-h-[100px] bg-muted font-mono"
+              className="bg-muted min-h-[100px] font-mono"
             />
           </div>
         </CardContent>

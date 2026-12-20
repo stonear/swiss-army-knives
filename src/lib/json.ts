@@ -56,9 +56,18 @@ export function stripJsonComments(jsonString: string): string {
     }
 
     // Remove control characters outside strings
-    if (!/[\x00-\x09\x0B\x0C\x0E-\x1F\x7F]/.test(char)) {
-      result += char
+    const code = char.charCodeAt(0)
+    const isControlCharacter =
+      code <= 0x09 ||
+      code === 0x0b ||
+      code === 0x0c ||
+      (code >= 0x0e && code <= 0x1f) ||
+      code === 0x7f
+    if (isControlCharacter) {
+      continue
     }
+
+    result += char
   }
 
   // Remove any trailing commas before closing brackets/braces

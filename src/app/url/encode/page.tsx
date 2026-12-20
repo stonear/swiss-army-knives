@@ -44,7 +44,7 @@ export default function UrlEncode() {
           </div>
           <div className="space-y-2">
             <Label htmlFor="output">Output</Label>
-            <Textarea id="output" value={output} readOnly className="min-h-[100px] bg-muted" />
+            <Textarea id="output" value={output} readOnly className="bg-muted min-h-[100px]" />
           </div>
         </CardContent>
       </Card>
